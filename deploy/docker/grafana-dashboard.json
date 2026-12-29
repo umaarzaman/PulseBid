@@ -1,0 +1,22 @@
+{
+  "title": "PulseBid Real-Time Auction Metrics",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Total Auctions",
+      "targets": [{ "expr": "sum(pulsebid_auctions_total)" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Auction Latency (p95)",
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(pulsebid_auction_duration_seconds_bucket[5m])) by (le))" }]
+    },
+    {
+      "type": "stat",
+      "title": "Total Budget Deducted (Micros)",
+      "targets": [{ "expr": "pulsebid_budget_deducted_micros_total" }]
+    }
+  ]
+}
